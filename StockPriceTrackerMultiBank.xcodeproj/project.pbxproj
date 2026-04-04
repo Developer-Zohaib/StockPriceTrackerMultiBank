@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		5B2F86A02F7DAF49003F81C1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5B2F85732F7DAF47003F81C1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5B2F857A2F7DAF47003F81C1;
+			remoteInfo = StockPriceTrackerMultiBank;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		5B2F857B2F7DAF47003F81C1 /* StockPriceTrackerMultiBank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StockPriceTrackerMultiBank.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B2F86B02F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StockPriceTrackerMultiBankTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -29,10 +40,22 @@
 			path = StockPriceTrackerMultiBank;
 			sourceTree = "<group>";
 		};
+		5B2F86B12F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StockPriceTrackerMultiBankTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5B2F85782F7DAF47003F81C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B2F86B22F7DAF49003F81C1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +69,7 @@
 			isa = PBXGroup;
 			children = (
 				5B2F857D2F7DAF47003F81C1 /* StockPriceTrackerMultiBank */,
+				5B2F86B12F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests */,
 				5B2F857C2F7DAF47003F81C1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +78,7 @@
 			isa = PBXGroup;
 			children = (
 				5B2F857B2F7DAF47003F81C1 /* StockPriceTrackerMultiBank.app */,
+				5B2F86B02F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,6 +108,29 @@
 			productReference = 5B2F857B2F7DAF47003F81C1 /* StockPriceTrackerMultiBank.app */;
 			productType = "com.apple.product-type.application";
 		};
+		5B2F86B32F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B2F86B42F7DAF49003F81C1 /* Build configuration list for PBXNativeTarget "StockPriceTrackerMultiBankTests" */;
+			buildPhases = (
+				5B2F86B52F7DAF49003F81C1 /* Sources */,
+				5B2F86B22F7DAF49003F81C1 /* Frameworks */,
+				5B2F86B62F7DAF49003F81C1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5B2F86A12F7DAF49003F81C1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5B2F86B12F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests */,
+			);
+			name = StockPriceTrackerMultiBankTests;
+			packageProductDependencies = (
+			);
+			productName = StockPriceTrackerMultiBankTests;
+			productReference = 5B2F86B02F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -95,6 +143,10 @@
 				TargetAttributes = {
 					5B2F857A2F7DAF47003F81C1 = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					5B2F86B32F7DAF49003F81C1 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 5B2F857A2F7DAF47003F81C1;
 					};
 				};
 			};
@@ -113,12 +165,20 @@
 			projectRoot = "";
 			targets = (
 				5B2F857A2F7DAF47003F81C1 /* StockPriceTrackerMultiBank */,
+				5B2F86B32F7DAF49003F81C1 /* StockPriceTrackerMultiBankTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		5B2F85792F7DAF47003F81C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B2F86B62F7DAF49003F81C1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -135,7 +195,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5B2F86B52F7DAF49003F81C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5B2F86A12F7DAF49003F81C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5B2F857A2F7DAF47003F81C1 /* StockPriceTrackerMultiBank */;
+			targetProxy = 5B2F86A02F7DAF49003F81C1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5B2F858F2F7DAF49003F81C1 /* Debug */ = {
@@ -323,6 +398,48 @@
 			};
 			name = Release;
 		};
+		5B2F86B72F7DAF49003F81C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QMWPPKCH92;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Test.StockPriceTrackerMultiBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StockPriceTrackerMultiBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StockPriceTrackerMultiBank";
+			};
+			name = Debug;
+		};
+		5B2F86B82F7DAF49003F81C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QMWPPKCH92;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Test.StockPriceTrackerMultiBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StockPriceTrackerMultiBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StockPriceTrackerMultiBank";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -340,6 +457,15 @@
 			buildConfigurations = (
 				5B2F858F2F7DAF49003F81C1 /* Debug */,
 				5B2F85902F7DAF49003F81C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5B2F86B42F7DAF49003F81C1 /* Build configuration list for PBXNativeTarget "StockPriceTrackerMultiBankTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B2F86B72F7DAF49003F81C1 /* Debug */,
+				5B2F86B82F7DAF49003F81C1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
