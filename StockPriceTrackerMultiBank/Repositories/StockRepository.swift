@@ -30,9 +30,9 @@ final class StockRepository: StockRepositoryProtocol, @unchecked Sendable {
 
     // MARK: - Initialization -
 
-    init(webSocketService: WebSocketServiceProtocol) {
+    init(webSocketService: WebSocketServiceProtocol, dataSource: StockDataSourceProtocol) {
         self.webSocketService = webSocketService
-        initializeStocks()
+        loadSymbols(from: dataSource)
         bindWebSocketMessages()
     }
 
@@ -53,15 +53,16 @@ final class StockRepository: StockRepositoryProtocol, @unchecked Sendable {
 
     // MARK: - Private Methods -
 
-    private func initializeStocks() {
-        let symbols = StockSymbolData.allSymbols
-        let stocks = symbols.map { data in
+    private func loadSymbols(from dataSource: StockDataSourceProtocol) {
+        guard let symbols = try? dataSource.fetchSymbols() else { return }
+
+        let stocks = symbols.map { info in
             StockSymbol(
-                id: data.ticker,
-                name: data.name,
-                description: data.description,
-                price: data.basePrice,
-                previousPrice: data.basePrice,
+                id: info.ticker,
+                name: info.name,
+                description: info.description,
+                price: info.basePrice,
+                previousPrice: info.basePrice,
                 timestamp: Date()
             )
         }

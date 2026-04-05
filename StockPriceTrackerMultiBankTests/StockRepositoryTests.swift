@@ -18,7 +18,7 @@ struct StockRepositoryTests {
 
     @Test func initializesWithAllStockSymbols() {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
         var receivedStocks: [StockSymbol] = []
 
         let cancellable = repository.stocksPublisher
@@ -30,7 +30,7 @@ struct StockRepositoryTests {
 
     @Test func initialStocksHaveMatchingPriceAndPreviousPrice() {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
         var receivedStocks: [StockSymbol] = []
 
         let cancellable = repository.stocksPublisher
@@ -47,7 +47,7 @@ struct StockRepositoryTests {
 
     @Test func startFeedConnectsWebSocket() {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
 
         repository.startFeed()
 
@@ -56,7 +56,7 @@ struct StockRepositoryTests {
 
     @Test func stopFeedDisconnectsWebSocket() {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
 
         repository.startFeed()
         repository.stopFeed()
@@ -68,7 +68,7 @@ struct StockRepositoryTests {
 
     @Test func appliesPriceUpdateFromWebSocketMessage() async throws {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
 
         let update = StockPriceUpdate(
             symbol: "AAPL",
@@ -95,7 +95,7 @@ struct StockRepositoryTests {
 
     @Test func priceUpdateSetsPreviousPriceCorrectly() async throws {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
 
         var latestStocks: [StockSymbol] = []
 
@@ -124,7 +124,7 @@ struct StockRepositoryTests {
 
     @Test func ignoresInvalidJsonMessages() async throws {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
 
         var latestStocks: [StockSymbol] = []
 
@@ -145,7 +145,7 @@ struct StockRepositoryTests {
 
     @Test func connectionStateForwardsFromWebSocketService() {
         let mockWebSocket = MockWebSocketService()
-        let repository = StockRepository(webSocketService: mockWebSocket)
+        let repository = StockRepository(webSocketService: mockWebSocket, dataSource: MockStockDataSource())
         var receivedState: ConnectionState = .disconnected
 
         let cancellable = repository.connectionStatePublisher

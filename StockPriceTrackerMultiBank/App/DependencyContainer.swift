@@ -29,10 +29,10 @@ final class DependencyContainer: DependencyContainerProtocol {
 
     // MARK: - Initialization -
 
-    init() {
+    init(dataSource: StockDataSourceProtocol = MockStockDataSource()) {
         let webSocket = WebSocketService(url: Self.webSocketURL)
         self.webSocketService = webSocket
-        self.stockRepository = StockRepository(webSocketService: webSocket)
+        self.stockRepository = StockRepository(webSocketService: webSocket, dataSource: dataSource)
     }
 
     // MARK: - Factory Methods -
