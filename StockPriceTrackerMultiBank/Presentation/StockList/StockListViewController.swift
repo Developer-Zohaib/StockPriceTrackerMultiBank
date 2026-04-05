@@ -31,12 +31,16 @@ final class StockListViewController: UIViewController {
         return table
     }()
 
-    private lazy var sortSegmentedControl: UISegmentedControl = {
-        let items = SortOption.allCases.map { $0.rawValue }
-        let control = UISegmentedControl(items: items)
-        control.selectedSegmentIndex = 0
-        control.addTarget(self, action: #selector(sortOptionChanged(_:)), for: .valueChanged)
-        return control
+    private lazy var sortButton: UIBarButtonItem = {
+        let button = UIBarButtonItem(
+            image: UIImage(systemName: "arrow.up.arrow.down"),
+            style: .plain,
+            target: nil,
+            action: nil
+        )
+        button.menu = makeSortMenu()
+        button.accessibilityLabel = "Sort Options"
+        return button
     }()
 
     private let connectionStatusView: UIView = {
@@ -91,7 +95,6 @@ final class StockListViewController: UIViewController {
         view.backgroundColor = .systemBackground
         setupNavigationBar()
         setupLayout()
-        configureAccessibility()
         bindViewModel()
     }
 
@@ -99,7 +102,19 @@ final class StockListViewController: UIViewController {
 
     private func setupNavigationBar() {
         navigationController?.navigationBar.prefersLargeTitles = false
-        navigationItem.titleView = sortSegmentedControl
+        navigationItem.rightBarButtonItem = sortButton
+    }
+
+    private func makeSortMenu() -> UIMenu {
+        UIMenu(title: "Sort By", children: SortOption.allCases.map { option in
+            UIAction(
+                title: option.rawValue,
+                state: viewModel.sortOption == option ? .on : .off
+            ) { [weak self] _ in
+                self?.viewModel.sortOption = option
+                self?.sortButton.menu = self?.makeSortMenu()
+            }
+        })
     }
 
     private func setupLayout() {
@@ -136,13 +151,6 @@ final class StockListViewController: UIViewController {
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
-    }
-
-    // MARK: - Accessibility -
-
-    private func configureAccessibility() {
-        sortSegmentedControl.accessibilityLabel = "Sort Options"
-        feedButton.accessibilityHint = "Double tap to toggle the stock price feed"
     }
 
     // MARK: - Bindings -
@@ -223,11 +231,6 @@ final class StockListViewController: UIViewController {
     }
 
     // MARK: - Actions -
-
-    @objc private func sortOptionChanged(_ sender: UISegmentedControl) {
-        let selectedOption = SortOption.allCases[sender.selectedSegmentIndex]
-        viewModel.sortOption = selectedOption
-    }
 
     @objc private func feedButtonTapped() {
         viewModel.toggleFeed()
